@@ -1,0 +1,10 @@
+langgraph
+langchain-core
+langchain-groq
+python-dotenv
+typing-extensions
+pymongo
+faiss-cpu
+sentence-transformers
+flask
+flask-cors
