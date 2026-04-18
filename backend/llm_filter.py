@@ -5,6 +5,26 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from vector_store import semantic_search
 
 def process_llm_filter(active_categories, user_message, language, city):
+    # DYNAMIC CONTEXTUAL PROMPTING
+    if not user_message or str(user_message).strip() == "":
+        category_names = [cat.rstrip('s') for cat in active_categories]
+        if len(category_names) > 1:
+            category_str = ", ".join(category_names[:-1]) + " và " + category_names[-1]
+            category_str_en = ", ".join(category_names[:-1]) + " and " + category_names[-1]
+        else:
+            category_str = category_names[0] if category_names else ""
+            category_str_en = category_names[0] if category_names else ""
+            
+        if language == "VI":
+            greeting = f"Bạn thích {category_str} như thế nào?"
+        else:
+            greeting = f"What kind of {category_str_en} are you looking for?"
+            
+        return {
+            "bot_reply": greeting,
+            "recommendations": {}
+        }
+        
     groq_api_key = os.getenv("GROQ_API_KEY")
     llama_model = os.getenv("LLAMA_MODEL")
     
@@ -24,7 +44,10 @@ The user's language is: {language}.
 
 Your task is to parse the user's message and extract specific Semantic Search Queries for EACH active category.
 If the user's message doesn't directly mention preferences for an active category, generate a sensible generic query for it (e.g., "Top rated [category] in {city}").
+
 Also, generate a friendly, natural 'bot_reply' acknowledging their preferences in {language}.
+CRITICAL INSTRUCTION FOR 'bot_reply': You MUST conclude your reply by naturally guiding the user to look at the filtered list alongside the chatbox, pick their favorites, and continue booking. 
+(Example in VI: "Hãy xem danh sách đã lọc bên cạnh, sau đó bạn có thể lựa chọn địa điểm mình yêu thích và tiếp tục hành trình đặt tour!", or the natural EN equivalent).
 
 OUTPUT FORMAT INSTRUCTION:
 You must return ONLY a strictly valid JSON object. No intro, no markdown code blocks.
@@ -34,7 +57,7 @@ Example Structure:
     "hotels": "khách sạn 5 sao gần biển",
     "restaurants": "nhà hàng hải sản tươi sống"
   }},
-  "bot_reply": "Tuyệt vời! Tôi đã tìm thấy một vài khách sạn sang trọng gần biển và quán hải sản lý tưởng dành cho bạn."
+  "bot_reply": "Tuyệt vời! Tôi đã tìm thấy một vài khách sạn sang trọng và quán hải sản lý tưởng dành cho bạn. Hãy xem danh sách đã lọc bên cạnh, bạn hãy lựa chọn địa điểm mình yêu thích và tiếp tục hành trình đặt tour nhé!"
 }}
 """
 

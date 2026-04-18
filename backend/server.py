@@ -55,8 +55,8 @@ def llm_filter_api():
     language = data.get("language", "VI")
     city = data.get("city", "")
 
-    if not user_message or not city or not active_categories:
-        return jsonify({"error": "Missing required fields (user_message, city, active_categories)"}), 400
+    if not city or not active_categories:
+        return jsonify({"error": "Missing required fields (city, active_categories)"}), 400
 
     try:
         result = process_llm_filter(active_categories, user_message, language, city)
