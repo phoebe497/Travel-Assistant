@@ -5,8 +5,9 @@ SmartTravel là một hệ thống trợ lý du lịch AI thế hệ mới đư�
 ## 🌟 Tính Năng Nổi Bật
 
 - **Agentic Workflow (LangGraph):** Hệ thống được nâng cấp thành thiết kế Đa bước (Multi-step). Agent không chỉ trả lời thụ động mà sẽ chủ động tìm kiếm, tính toán và phối hợp đa dạng nguồn lực, dựa trên Inference mạnh mẽ của mô hình thuộc Groq.
-- **Semantic Search bằng FAISS:** Tự động đối chiếu sở thích du lịch từ văn bản với toàn bộ mô tả của các địa danh, nhà hàng và khách sạn nằm trên MongoDB Atlas bằng Embeddings đa ngôn ngữ.
-- **Giao diện Modern Web App:** Tích hợp bộ Chatbot Frontend thiết kế đậm chất Glassmorphism theo xu hướng hiện đại. Nó sử dụng hiệu ứng động, màu sắc tương phản giúp chuyến đi của người dùng mượt mà ngay từ khâu lập kế hoạch.
+- **Smart Filter Agent (In-App LLM Filtering):** Cung cấp Endpoint phân tích ý tưởng chuyên sâu bằng LLM để tự động trích xuất ngữ nghĩa và lọc Database FAISS, phục vụ riêng cho các App chức năng Like/Dislike Card Item.
+- **Semantic Search bằng FAISS:** Tự động đối chiếu sở thích du lịch từ văn bản với toàn bộ mô tả của các địa danh, nhà hàng và khách sạn nằm trên MongoDB Atlas bằng Embeddings.
+- **Auto Multi-Currency Budgeting:** Có khả năng tự động kết nối API Tỉ giá trực tuyến và làm tính Toán phân tích để lên lịch biểu không bao giờ vượt ngân sách.
 
 ## 📂 Kiến Trúc Hệ Thống
 
@@ -28,6 +29,10 @@ Dự án hiện bao gồm 2 phân vùng (Modular Workspace) chạy song song:
 Toàn bộ hướng dẫn từ cài đặt môi trường, import Database đến khởi chạy Localhost, xin vui lòng xem file hướng dẫn chi tiết tại:
 
 👉 **[docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md)**
+
+Để cung cấp API kết nối Frontend & Backend, hãy chuyển qua đọc:
+
+👉 **[docs/API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md)**
 
 Cấu trúc thiết kế Database chuyên sâu cho MongoDB Atlas:
 

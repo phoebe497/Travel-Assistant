@@ -1,4 +1,4 @@
-# Smart Travel Agent - Deployment Guide
+# Smart Travel Chatbot - Deployment Guide
 
 Tài liệu hướng dẫn triển khai hệ thống Agentic Workflow kết hợp Next.js và Flask.
 
