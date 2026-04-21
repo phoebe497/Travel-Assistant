@@ -6,7 +6,7 @@ Hệ thống Backend AI cung cấp **2 giao thức API** cốt lõi, phục vụ
 
 ## 1. Landing Page Chatbot (Trợ lý lên Lịch trình Cụ thể)
 
-**Vị trí Tích hợp:** Màn hình ngoài **Landing Page** hoặc Widget Chat tự do góc dưới màn hình.
+**Vị trí Tích hợp:** Màn hình ngoài **Landing Page** (File mã nguồn mẫu đang được dựng tại Repo này: **`frontend/src/app/page.tsx`**).
 **Mô tả:** Bot có khả năng tư duy lên lịch trình đa ngày, biết tính toán tự động nhân giá tiền theo số người và truy lùng DB để ra lộ trình không vượt ngân sách.
 
 * **Endpoint:** `POST /api/chat`
@@ -28,7 +28,7 @@ Hệ thống Backend AI cung cấp **2 giao thức API** cốt lõi, phục vụ
 
 ## 2. Smart Filter Agent (Bộ lọc Gợi ý AI)
 
-**Vị trí Tích hợp:** Màn hình **Personalized Booking In-App** (Tại trang Setup chọn Like / Dislike danh sách Hotel, Restaurant của hệ thống).
+**Vị trí Tích hợp:** Màn hình **Personalized Booking In-App** (Chính là trang Setup chọn Like / Dislike bằng UI Component mà Web Team đang tự triển khai độc lập ở nhánh tính năng khác).
 **Mô tả:** Web hiển thị một Chatbox mini bên cạnh (Sidebar Dialog). Người dùng gõ sở thích vào, AI sẽ phân tích NLP và trả về mảng IDs của các địa điểm khớp nhất để Web Team thực hiện filter (ẩn) các Box UI không liên quan.
 
 * **Endpoint:** `POST /api/v1/llm-filter`

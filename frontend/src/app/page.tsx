@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from 'react-markdown';
 
 interface Message {
   id: string;
@@ -99,7 +100,13 @@ export default function ChatPage() {
                     : "bg-white/10 text-slate-200 border border-white/5 shadow-inner rounded-bl-none prose prose-invert max-w-none whitespace-pre-wrap"
                 }`}
               >
-                {msg.content}
+                {msg.sender === "user" ? (
+                  msg.content
+                ) : (
+                  <ReactMarkdown className="space-y-3">
+                    {msg.content}
+                  </ReactMarkdown>
+                )}
               </div>
             </div>
           ))}
