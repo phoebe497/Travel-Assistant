@@ -42,6 +42,8 @@ The user is exploring the city: {city}.
 The UI currently has these active categories: {', '.join(active_categories)}.
 The user's language is: {language}.
 
+CRITICAL LANGUAGE INSTRUCTION: You MUST generate the 'bot_reply' ENTIRELY in {language}. If {language} is "VI", you must reply in Vietnamese. If {language} is "EN", you must reply in English. Do not mix languages.
+
 Your task is to parse the user's message and extract specific Semantic Search Queries for EACH active category.
 If the user's message doesn't directly mention preferences for an active category, generate a sensible generic query for it (e.g., "Top rated [category] in {city}").
 
